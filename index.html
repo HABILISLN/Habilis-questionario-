@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hábilis — Questionário</title>
+<style>body{font-family:'Segoe UI',system-ui,sans-serif;margin:0;background:#f4f6f8;color:#2B2E34}main{max-width:720px;margin:auto;padding:32px 20px}h1{font-size:28px;color:#123a5c}.sub{color:#4a5560}label{display:block;margin:18px 0 6px;font-weight:600}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #cfd8de;background:#fff;color:#2B2E34;box-sizing:border-box}button{margin-top:24px;width:100%;padding:14px;border:0;border-radius:10px;background:linear-gradient(90deg,#123a5c,#0e7c86);color:#fff;font-weight:700;font-size:16px}.note{font-size:14px;color:#4a5560}</style></head>
+<body><main>
+<h1>Conte seu desafio. Abra espaço para resultados.</h1>
+<p class="sub">Preencha o questionário e entraremos em contato com você.</p>
+<form id="f">
+<label>Seu nome</label><input name="nome" required>
+<label>Empresa / organização</label><input name="empresa" required>
+<label>Seu cargo</label><input name="cargo">
+<label>WhatsApp para retorno</label><input name="whatsapp" required inputmode="tel">
+<label>E-mail</label><input name="email" type="email">
+<label>Quantas pessoas tem a organização?</label>
+<select name="porte"><option>Até 10</option><option>11 a 50</option><option>51 a 200</option><option>201 a 1000</option><option>Mais de 1000</option><option>Não sei</option></select>
+<label>Qual pilar o seu principal desafio envolve?</label>
+<select name="desafio"><option>Governança e processos</option><option>Desempenho e melhoria contínua</option><option>Desenvolvimento de lideranças</option><option>Diagnóstico organizacional</option><option>Educação corporativa aplicada</option><option>Outro / não sei</option></select>
+<label>Descreva o desafio com suas palavras</label><textarea name="descricao" rows="4"></textarea>
+<label>Quem será impactado?</label><input name="impactados" placeholder="Ex.: lideranças, equipe operacional, toda a empresa">
+<label>Há prazo ou urgência?</label>
+<select name="prazo"><option>Sem prazo definido</option><option>Este trimestre</option><option>Este semestre</option><option>Urgente</option></select>
+<label>Já houve alguma iniciativa sobre isso?</label><textarea name="historico" rows="3"></textarea>
+<label>Como prefere o próximo passo?</label>
+<select name="proximo"><option>Conversa pelo WhatsApp</option><option>Reunião online</option><option>Receber uma proposta inicial</option></select>
+<button type="submit">Enviar para a Hábilis</button>
+<p class="note">Ao enviar, você concorda em ser contatado pela Hábilis. Seus dados não são compartilhados com terceiros.</p>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var d=new FormData(this),l=['Olá, Hábilis! Preenchi o questionário.'];
+d.forEach(function(v,k){if(v)l.push(k+': '+v)});
+window.open('https://wa.me/5598984510782?text='+encodeURIComponent(l.join('\n')),'_blank');});
+</script></main></body></html>
